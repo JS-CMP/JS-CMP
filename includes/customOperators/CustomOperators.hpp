@@ -10,5 +10,6 @@
 #include "Typeof.hpp"
 #include "URightShift.hpp"
 #include "Void.hpp"
+#include "controlFlow/TCF.hpp"
 
 #endif // CUSTOM_OPERATORS_HPP

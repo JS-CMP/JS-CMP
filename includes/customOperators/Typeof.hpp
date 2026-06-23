@@ -3,7 +3,9 @@
 
 #include "SyntaxSmith.hpp"
 
+#include <internals/Object.hpp>
 #include <types/JsAny.hpp>
+#include <types/Types.hpp>
 
 inline JS::Any type_of(const JS::Any& a) {
     switch (a.getValue().index()) {
@@ -17,6 +19,11 @@ inline JS::Any type_of(const JS::Any& a) {
             return JS::Any("undefined");
         case JS::NULL_TYPE:
             return JS::Any("object");
+        case JS::OBJECT: {
+            auto obj = std::get<std::shared_ptr<JS::InternalObject>>(a.getValue());
+            if (obj->isCallable()) return JS::Any("function");
+            return JS::Any("object");
+        }
         default:
             return JS::Any("object");
     }

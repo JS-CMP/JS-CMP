@@ -1,11 +1,10 @@
+#include "types/objects/Error/JsRangeError.hpp"
 #include "types/objects/Function/JsFunction.hpp"
 #include "types/objects/JsNumber.hpp"
-#include "types/objects/Error/JsRangeError.hpp"
-
-#include <utils/Convert.hpp>
 
 #include <iomanip>
 #include <sstream>
+#include <utils/Convert.hpp>
 
 JS::Any JS::Number::toString(const JS::Any& thisArg, const JS::Any& args) {
     // TODO: make the real func
@@ -28,7 +27,9 @@ JS::Any JS::Number::toFixed(const JS::Any& thisArg, const JS::Any& args) {
         throw JS::Any(JS::InternalObject::create<JS::RangeError>(JS::Any(u"toFixed() digits argument must be between 0 and 20")));
     }
 
-    if (std::isnan(value)) return JS::Any(u"NaN");
+    if (std::isnan(value)) {
+        return JS::Any(u"NaN");
+    }
 
     std::ostringstream ss;
     ss << std::fixed << std::setprecision(digits) << value;

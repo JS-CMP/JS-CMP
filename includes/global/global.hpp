@@ -32,7 +32,6 @@ inline auto SyntaxError = JS::Any(JS::SyntaxError::getConstructor());
 inline auto TypeError = JS::Any(JS::TypeError::getConstructor());
 inline auto URIError = JS::Any(JS::URIError::getConstructor());
 
-
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
 #endif

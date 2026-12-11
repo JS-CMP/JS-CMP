@@ -5,8 +5,12 @@
 
 struct FinallyGuard {
     std::function<void()> fn;
-    FinallyGuard(std::function<void()>&& f) : fn(std::move(f)) {}
-    ~FinallyGuard() { if (fn) fn(); }
+    explicit FinallyGuard(std::function<void()>&& f) : fn(std::move(f)) {}
+    ~FinallyGuard() {
+        if (fn) {
+            fn();
+        }
+    }
     FinallyGuard(const FinallyGuard&) = delete;
     FinallyGuard& operator=(const FinallyGuard&) = delete;
 };

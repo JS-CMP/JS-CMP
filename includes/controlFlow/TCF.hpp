@@ -1,6 +1,20 @@
 #ifndef TRYCATCHFINALLY_HPP
 #define TRYCATCHFINALLY_HPP
 
+#include <functional>
+
+struct FinallyGuard {
+    std::function<void()> fn;
+    explicit FinallyGuard(std::function<void()>&& f) : fn(std::move(f)) {}
+    ~FinallyGuard() {
+        if (fn) {
+            fn();
+        }
+    }
+    FinallyGuard(const FinallyGuard&) = delete;
+    FinallyGuard& operator=(const FinallyGuard&) = delete;
+};
+
 enum TCF_JMP_STATE {
     RETURN,
     BREAK,
